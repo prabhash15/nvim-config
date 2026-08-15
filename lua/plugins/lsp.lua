@@ -35,6 +35,7 @@ return {
             filetypes = { 'go', 'gomod', 'gowork' },
         },
         bashls = {},
+        ts_ls = {},
     },
 },
 
@@ -63,7 +64,6 @@ return {
         map('gr', vim.lsp.buf.references, 'LSP references')
         map('<leader>rn', vim.lsp.buf.rename, 'LSP rename')
         map('<leader>ca', vim.lsp.buf.code_action, 'LSP code action')
-        map('<leader>e', vim.diagnostic.open_float, 'Line diagnostics')
       end,
     })
 

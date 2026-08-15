@@ -1,22 +1,21 @@
 return {
   "3rd/image.nvim",
-  -- Keep the plugin installed, but lazy-load it for content that can use images.
-  -- LeetCode image support is separately guarded so non-Kitty/headless hosts do
-  -- not try to render images during normal startup or coding sessions.
-  ft = { "markdown", "vimwiki", "asciidoc", "adoc", "norg", "typst" },
-  build = false, -- Skips building rocks as intended
+  -- FIX 1: Add "leetcode" to the filetypes array so the plugin loads when LeetCode opens
+  ft = { "markdown", "vimwiki", "asciidoc", "adoc", "norg", "typst", "leetcode" },
+  build = false, 
   opts = {
     backend = "kitty",
-    processor = "magick_cli", -- Uses the portable ImageMagick CLI when present
+    processor = "magick_cli", 
     integrations = {
       markdown = {
         enabled = true,
         clear_in_insert_mode = false,
-        download_remote_images = true, -- Crucial for leetcode fetch
+        download_remote_images = true, 
         only_render_image_at_cursor = false,
         only_render_image_at_cursor_mode = "popup",
         floating_windows = false,
-        filetypes = { "markdown", "vimwiki" },
+        -- FIX 2: Add "leetcode" here so the markdown engine processes LeetCode buffers
+        filetypes = { "markdown", "vimwiki", "leetcode" },
       },
       asciidoc = {
         enabled = true,
@@ -55,3 +54,4 @@ return {
     hijack_file_patterns = { "*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp", "*.avif" },
   },
 }
+
