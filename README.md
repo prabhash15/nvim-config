@@ -16,6 +16,7 @@ optimized for competitive programming (C++) and everyday development
 | `<leader>]` | Next buffer |
 | `<leader>[` | Previous buffer |
 | `<leader>bd` | Save + close buffer |
+| `<leader>cf` | Format buffer (conform.nvim, falls back to LSP) |
 | `<C-h>` `<C-j>` `<C-k>` `<C-l>` | Move to left / down / up / right window |
 
 ### LSP
@@ -33,7 +34,6 @@ Active only in buffers with an attached LSP server.
 | `[d` | Previous diagnostic |
 | `]d` | Next diagnostic |
 | `gl` | Diagnostic details (float) |
-| `<leader>cf` | Format buffer |
 
 ### fzf-lua (file finding & search)
 
@@ -96,7 +96,9 @@ Active only inside LeetCode buffers.
 | gruvbox-material | Colorscheme |
 | nvim-treesitter | Syntax highlighting |
 | nvim-lspconfig + mason.nvim + mason-lspconfig | LSP servers (lua_ls, basedpyright, clangd, gopls, bashls, ts_ls) |
+| mason-tool-installer | Auto-installs formatter binaries (ruff, clang-format, stylua, prettier, shfmt) |
 | blink.cmp | Autocompletion |
+| conform.nvim | Formatting (ruff, clang-format, stylua, prettier, gofmt) |
 | fzf-lua | File finding, grep, buffers |
 | lualine.nvim | Statusline |
 | nvim-autopairs | Auto-pairing brackets |

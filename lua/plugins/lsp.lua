@@ -27,8 +27,18 @@ return {
             },
         },
 
-        -- pyright is in maintenance mode; basedpyright is the maintained drop-in fork
-        basedpyright = {},
+        -- pyright is in maintenance mode; basedpyright is the maintained drop-in fork.
+        -- basedpyright defaults to typeCheckingMode "recommended" (every diagnostic rule
+        -- enabled), which is far noisier than VS Code. "basic" matches Pylance/VS Code.
+        basedpyright = {
+            settings = {
+                basedpyright = {
+                    analysis = {
+                        typeCheckingMode = "basic",
+                    },
+                },
+            },
+        },
         clangd = {
             filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda', 'proto' },
         },
@@ -68,7 +78,6 @@ return {
         map('[d', vim.diagnostic.goto_prev, 'LSP previous diagnostic')
         map(']d', vim.diagnostic.goto_next, 'LSP next diagnostic')
         map('gl', vim.diagnostic.open_float, 'LSP diagnostic details')
-        map('<leader>cf', vim.lsp.buf.format, 'LSP format buffer')
 
         -- Show inlay hints for servers that support them
         local client = vim.lsp.get_client_by_id(event.data.client_id)
@@ -101,8 +110,10 @@ return {
     -- 3. Run Mason-LSPconfig v2 setup
     mason_lspconfig.setup({
       ensure_installed = ensure_installed,
-      -- v2 feature: automatically runs vim.lsp.enable() for installed servers
-      automatic_enable = true, 
+      -- v2 feature: automatically runs vim.lsp.enable() for installed servers.
+      -- ruff is installed only as a formatter for conform; excluding it keeps its
+      -- LSP (and noisy lint rules like import sorting) from attaching.
+      automatic_enable = { exclude = { "ruff" } },
     })
   end,
 }
