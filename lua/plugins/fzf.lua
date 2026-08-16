@@ -13,8 +13,6 @@ return {
       { "<leader>fk", function() require("fzf-lua").keymaps() end, desc = "Keymaps" },
     },
     opts = {
-      "default",
-
       winopts = {
         height = 0.85,
         width = 0.80,

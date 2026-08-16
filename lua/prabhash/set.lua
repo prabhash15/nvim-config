@@ -7,11 +7,25 @@ vim.g.loaded_ruby_provider = 0
 
 vim.opt.number = true
 vim.opt.relativenumber = true
+vim.opt.scrolloff = 8          -- Keep cursor away from the screen edges
+vim.opt.signcolumn = "yes"     -- Always reserve space for diagnostics/signs
 
 -- No swap files
 vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.writebackup = false
+
+-- Persistent undo history across sessions
+vim.opt.undofile = true
+
+-- Search
+vim.opt.ignorecase = true      -- Case-insensitive search by default
+vim.opt.smartcase = true       -- ...unless the pattern contains uppercase
+vim.opt.inccommand = "split"   -- Live preview of substitutions
+
+-- Splits
+vim.opt.splitright = true      -- New vertical splits open to the right
+vim.opt.splitbelow = true      -- New horizontal splits open below
 
 -- Indentation
 vim.opt.tabstop = 4         -- Display width of tab

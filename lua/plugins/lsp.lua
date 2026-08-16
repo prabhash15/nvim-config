@@ -27,7 +27,8 @@ return {
             },
         },
 
-        pyright = {},
+        -- pyright is in maintenance mode; basedpyright is the maintained drop-in fork
+        basedpyright = {},
         clangd = {
             filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda', 'proto' },
         },
@@ -64,6 +65,16 @@ return {
         map('gr', vim.lsp.buf.references, 'LSP references')
         map('<leader>rn', vim.lsp.buf.rename, 'LSP rename')
         map('<leader>ca', vim.lsp.buf.code_action, 'LSP code action')
+        map('[d', vim.diagnostic.goto_prev, 'LSP previous diagnostic')
+        map(']d', vim.diagnostic.goto_next, 'LSP next diagnostic')
+        map('gl', vim.diagnostic.open_float, 'LSP diagnostic details')
+        map('<leader>cf', vim.lsp.buf.format, 'LSP format buffer')
+
+        -- Show inlay hints for servers that support them
+        local client = vim.lsp.get_client_by_id(event.data.client_id)
+        if client and (client.name == 'clangd' or client.name == 'gopls') then
+          vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
+        end
       end,
     })
 

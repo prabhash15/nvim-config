@@ -5,7 +5,7 @@ return {
     "nvim-lua/plenary.nvim",
     "MunifTanjim/nui.nvim",
     -- Optional but highly recommended additions:
-    "nvim-telescope/telescope.nvim", -- Or "ibhagwan/fzf-lua" / "echasnovski/mini.picker"
+    "ibhagwan/fzf-lua",              -- Picker backend (already used via <leader>ff etc.)
     "nvim-tree/nvim-web-devicons",   -- For icons on the dashboard
     "rcarriga/nvim-notify",          -- For cleaner popup popups instead of standard echo
   },
