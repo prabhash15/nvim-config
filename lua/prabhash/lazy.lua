@@ -34,5 +34,5 @@ require("lazy").setup({
   -- machine-local hererocks paths and startup/healthcheck noise on fresh hosts.
   rocks = { enabled = false },
   -- automatically check for plugin updates
-  checker = { enabled = true },
+  checker = { enabled = true , notify = false},
 })
